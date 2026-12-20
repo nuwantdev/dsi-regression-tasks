@@ -1,0 +1,20 @@
+[project]
+name = "dsi-regression-tasks"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "nuwantdev", email = "nuwant.dev@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+]
+
+[project.scripts]
+dsi-regression-tasks = "dsi_regression_tasks:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
