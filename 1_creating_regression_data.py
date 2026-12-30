@@ -56,7 +56,7 @@ sales_summary = (
 sales_summary.columns = [
     "customer_id",
     "total_sales",
-    "total_tems",
+    "total_items",
     "transaction_count",
     "product_area_count",
 ]
@@ -75,23 +75,24 @@ data_for_regression = pd.merge(
 
 # split data based on 'customer_loyalty_score'
 # customers who have the loyality score
-regression_modeling = data_for_regression.loc[
+regression_modelling = data_for_regression.loc[
     data_for_regression["customer_loyalty_score"].notna()
 ]
 # customers who is MISSING the loyality score
 regression_scores = data_for_regression.loc[
     data_for_regression["customer_loyalty_score"].isna()
 ]
+
 # dropping the 'customer_loyalty_score' column
 regression_scores.drop(columns=["customer_loyalty_score"], inplace=True)
 
 print()
-print(regression_modeling.head())
+print(regression_modelling.shape)
 print()
-print(regression_scores.head())
+print(regression_scores.shape)
 
 # Save our files
 # We are using pickle module to dumping the dfs
 
-pickle.dump(regression_modeling, open("./data/abc_regression_modelling.p", "wb"))
+pickle.dump(regression_modelling, open("./data/abc_regression_modelling.p", "wb"))
 pickle.dump(regression_scores, open("./data/abc_regression_scoring.p", "wb"))
